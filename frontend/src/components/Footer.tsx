@@ -1,14 +1,45 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-8 mt-12">
-      <div className="max-w-7xl mx-auto px-6 text-center">
-        <h2 className="text-xl font-bold">CivicTrack</h2>
-        <p className="text-gray-400 mt-2">
-          Making civic engagement simpler and more transparent.
-        </p>
-        <p className="text-gray-500 text-sm mt-4">
+    <footer className="bg-slate-950 text-white">
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <h2 className="text-2xl font-bold text-blue-400">
+              CivicTrack
+            </h2>
+            <p className="text-gray-400 mt-3 max-w-sm">
+              Making civic engagement simpler, accessible, and more transparent.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4">Quick Links</h3>
+            <div className="flex flex-col gap-3 text-gray-400">
+              <Link href="/" className="hover:text-white">Home</Link>
+              <Link href="/about" className="hover:text-white">About</Link>
+              <Link href="/login" className="hover:text-white">Login</Link>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4">Get Started</h3>
+            <p className="text-gray-400 mb-4">
+              Join CivicTrack and make your voice count.
+            </p>
+            <Link
+              href="/login"
+              className="inline-block bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-lg transition"
+            >
+              Get Started
+            </Link>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
           © {new Date().getFullYear()} CivicTrack. All rights reserved.
-        </p>
+        </div>
       </div>
     </footer>
   );
