@@ -8,6 +8,7 @@ export default function Navbar() {
 
   const links = [
     { name: "Home", href: "/" },
+    { name: "Dashboard", href: "/dashboard" },
     { name: "About", href: "/about" },
     { name: "Login", href: "/login" },
   ];
@@ -21,22 +22,18 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-8 text-gray-700">
           {links.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="hover:text-blue-700 transition"
-            >
+            <Link key={link.name} href={link.href} className="hover:text-blue-700 transition">
               {link.name}
             </Link>
           ))}
         </div>
 
-        <div className="hidden md:block">
-          <Link
-            href="/login"
-            className="bg-blue-700 text-white px-5 py-2 rounded-lg hover:bg-blue-800 transition"
-          >
+        <div className="hidden md:flex items-center gap-4">
+          <Link href="/login" className="bg-blue-700 text-white px-5 py-2 rounded-lg hover:bg-blue-800 transition">
             Get Started
+          </Link>
+          <Link href="/login" aria-label="Profile" className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">
+            👤
           </Link>
         </div>
 
